@@ -4,7 +4,7 @@
  * Читает сообщения из input.txt, отбрасывает дубликаты в партии,
  * сохраняет уникальные записи в archive.txt и выводит статистику.
  */
-
+#define _CRT_SECURE_NO_WARNINGS
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
