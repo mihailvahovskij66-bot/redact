@@ -71,12 +71,10 @@ int main(void) {
 	}
 
 	while (1) {
-		/* Пропуск пустых строк перед очередным сообщением. */
 		(void)fscanf(ptrinput, " ");
 		if (feof(ptrinput) || ferror(ptrinput)) {
 			break;
 		}
-		/* Определяем границу строки, чтобы fscanf не захватил другую запись. */
 		record_start = ftell(ptrinput);
 		(void)fscanf(ptrinput, "%*[^\n]");
 		record_end = ftell(ptrinput);
@@ -116,7 +114,6 @@ int main(void) {
 			break;
 		}
 
-		/* Переходим к следующей строке даже при неправильном формате. */
 		if (fseek(ptrinput, record_end, SEEK_SET) != 0) {
 			puts("Не удалось перейти к следующему сообщению.");
 			fclose(ptrinput);
